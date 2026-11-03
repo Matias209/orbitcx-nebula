@@ -1,0 +1,147 @@
+/* =========================================================
+   NEBULA — Estilos propios del módulo
+   ---------------------------------------------------------
+   Los estilos generales (colores, botones, tarjetas, tablas,
+   menú) vienen de orbitcx-ui/v1/orbit.css. Acá solo está lo
+   que es específico de Nebula. Todas las clases empiezan con
+   "nb-" para saber que son de este archivo.
+   ========================================================= */
+
+/* Separación entre los bloques de cada página */
+.nb-contenido { display: grid; gap: 20px; align-content: start; }
+.nb-contenido section { min-width: 0; }
+
+/* ---------- Buscador global ---------- */
+.nb-buscador { position: relative; width: min(100%, 380px); }
+.nb-resultados {
+  position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; right: 0;
+  background: var(--ox-surface); border: 1px solid var(--ox-border); border-radius: 12px;
+  box-shadow: var(--ox-shadow); padding: 6px; max-height: 380px; overflow-y: auto;
+}
+.nb-resultado {
+  display: flex; gap: 10px; align-items: flex-start; padding: 9px 10px; border-radius: 8px;
+  color: var(--ox-text); text-decoration: none;
+}
+.nb-resultado:hover { background: var(--ox-surface-2); }
+.nb-resultado b { display: block; font-size: 14px; }
+.nb-resultado small { display: block; color: var(--ox-muted); font-size: 12px; }
+
+/* Elemento al que se llegó con un link #id */
+.nb-resaltado { outline: 2px solid var(--ox-accent); outline-offset: 3px; }
+
+/* ---------- Inicio ---------- */
+.nb-saludo { font: 600 20px var(--ox-font-display); }
+.nb-saludo span { display: block; font: 400 14px var(--ox-font-body); color: var(--ox-muted); }
+.nb-card-importante { border-color: color-mix(in srgb, var(--ox-danger) 45%, var(--ox-border)); }
+.nb-aviso {
+  display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--ox-border);
+  color: var(--ox-text); text-decoration: none;
+}
+.nb-aviso:first-of-type { border-top: 0; padding-top: 0; }
+.nb-aviso .ox-mono { color: var(--ox-faint); font-size: 12px; padding-top: 2px; }
+.nb-aviso b { display: block; font-size: 14px; }
+.nb-aviso small { display: block; color: var(--ox-muted); font-size: 13px; }
+
+.nb-promo {
+  position: relative; overflow: hidden; border-radius: var(--ox-radius); padding: 18px;
+  border: 1px solid color-mix(in srgb, var(--c) 40%, var(--ox-border));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--c) 22%, var(--ox-surface)), var(--ox-surface) 70%);
+}
+.nb-promo h3 { font-size: 22px; margin: 10px 0 4px; color: var(--c); }
+.nb-promo p { margin: 0 0 8px; }
+.nb-promo small { color: var(--ox-muted); font-size: 12px; }
+
+.nb-resolver { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.nb-resolver a {
+  display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 10px;
+  background: var(--ox-surface-2); border: 1px solid var(--ox-border);
+  color: var(--ox-text); text-decoration: none; font-size: 13px; font-weight: 500;
+}
+.nb-resolver a:hover { border-color: var(--ox-accent); }
+
+.nb-ranking { margin: 0; padding-left: 22px; display: grid; gap: 10px; }
+.nb-ranking li::marker { color: var(--ox-accent); font-family: var(--ox-font-mono); }
+.nb-ranking li { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.nb-ranking a { color: var(--ox-text); text-decoration: none; font-size: 14px; }
+
+.nb-herramientas { display: grid; gap: 8px; }
+.nb-herramientas a {
+  display: grid; grid-template-columns: 28px 1fr; column-gap: 8px; align-items: center;
+  padding: 8px 10px; border-radius: 10px; color: var(--ox-text); text-decoration: none;
+}
+.nb-herramientas a:hover { background: var(--ox-surface-2); }
+.nb-herramientas span { grid-row: span 2; font-size: 20px; }
+.nb-herramientas small { color: var(--ox-muted); font-size: 12px; }
+
+/* ---------- Planes ---------- */
+.nb-plan h3 { font-size: 20px; margin: 8px 0 2px; }
+.nb-plan p { color: var(--ox-muted); font-size: 14px; margin: 0 0 12px; }
+.nb-plan.is-destacado { border-color: color-mix(in srgb, var(--ox-accent) 55%, var(--ox-border)); }
+.nb-precio { font: 600 24px var(--ox-font-display); color: var(--ox-accent); margin-bottom: 6px; }
+
+/* ---------- Guiones ---------- */
+.nb-regla, .nb-nota, .nb-alerta {
+  border-radius: 12px; padding: 12px 16px; font-size: 14px;
+  background: color-mix(in srgb, var(--ox-accent) 10%, var(--ox-surface));
+  border: 1px solid color-mix(in srgb, var(--ox-accent) 30%, var(--ox-border));
+}
+.nb-nota { background: color-mix(in srgb, var(--ox-warn) 10%, var(--ox-surface)); border-color: color-mix(in srgb, var(--ox-warn) 35%, var(--ox-border)); margin-top: 12px; }
+.nb-alerta { background: color-mix(in srgb, var(--ox-danger) 12%, var(--ox-surface)); border-color: color-mix(in srgb, var(--ox-danger) 40%, var(--ox-border)); }
+.nb-guiones { display: grid; gap: 16px; }
+.nb-variante { display: grid; gap: 10px; margin-top: 10px; }
+.nb-bloque {
+  position: relative; background: var(--ox-bg-2); border: 1px solid var(--ox-border);
+  border-radius: 12px; padding: 14px 16px; padding-right: 110px;
+}
+.nb-bloque-etiqueta { font: 500 11px var(--ox-font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ox-faint); margin-bottom: 6px; }
+.nb-bloque-texto { font-size: 14px; }
+.nb-copiar { position: absolute; top: 12px; right: 12px; padding: 6px 12px; font-size: 12px; }
+
+/* ---------- Procedimientos ---------- */
+.nb-procedimientos { display: grid; gap: 10px; }
+.nb-proc { padding: 0; }
+.nb-proc summary {
+  display: flex; gap: 12px; align-items: center; padding: 16px 20px; cursor: pointer; list-style: none;
+}
+.nb-proc summary::-webkit-details-marker { display: none; }
+.nb-proc summary::after { content: "+"; margin-left: auto; font: 500 20px var(--ox-font-mono); color: var(--ox-faint); }
+.nb-proc[open] summary::after { content: "–"; }
+.nb-proc summary b { display: block; }
+.nb-proc summary small { color: var(--ox-muted); }
+.nb-proc-icono { font-size: 22px; }
+.nb-proc ol { margin: 0 20px 14px 40px; display: grid; gap: 6px; font-size: 14px; }
+.nb-proc-pie { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 20px 14px; }
+.nb-proc-pie div { background: var(--ox-bg-2); border: 1px solid var(--ox-border); border-radius: 10px; padding: 10px 12px; }
+.nb-proc-pie small { display: block; color: var(--ox-faint); font-size: 12px; }
+.nb-proc-pie b { font-size: 13px; font-weight: 500; }
+.nb-proc .ox-btn-ghost { margin: 0 8px 12px; }
+
+/* ---------- Incidentes ---------- */
+.nb-incidentes { display: grid; gap: 14px; }
+.nb-incidente { border-left: 4px solid var(--ox-danger); }
+.nb-incidente.is-resuelto { border-left-color: var(--ox-ok); opacity: .75; }
+.nb-incidente p { margin: 0 0 12px; color: var(--ox-muted); }
+.nb-datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 0 0 8px; }
+.nb-datos dt { font-size: 12px; color: var(--ox-faint); }
+.nb-datos dd { margin: 0; font-size: 14px; font-weight: 500; }
+
+/* ---------- Escalamientos ---------- */
+.nb-tabla-escalamientos { min-width: 760px; }
+
+/* ---------- Locales ---------- */
+.nb-canal { display: grid; gap: 2px; }
+.nb-canal span { font-size: 22px; }
+.nb-canal small { color: var(--ox-muted); font-size: 12px; }
+
+/* ---------- Novedades ---------- */
+.nb-editor-campos { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; margin-bottom: 14px; }
+.nb-editor-texto { grid-column: 1 / -1; }
+#listaAvisos { display: grid; gap: 12px; }
+.nb-novedad h3 { font-size: 17px; }
+.nb-novedad p { margin: 6px 0; color: var(--ox-muted); }
+
+@media (max-width: 640px) {
+  .nb-resolver, .nb-proc-pie, .nb-editor-campos { grid-template-columns: 1fr; }
+  .nb-bloque { padding-right: 16px; padding-bottom: 52px; }
+  .nb-copiar { top: auto; bottom: 12px; }
+}
