@@ -57,14 +57,17 @@ function fechaCorta(fechaISO) {
 
 /* Copia un texto al portapapeles y avisa en el botón. */
 async function copiar(texto, boton) {
-  const original = boton.innerHTML;
+  // El texto original del botón se guarda una sola vez. Si se guardara
+  // en cada clic, un doble clic tomaría "Copiado" como original y el
+  // botón quedaría trabado en ese texto.
+  if (!boton.dataset.original) boton.dataset.original = boton.innerHTML;
   try {
     await navigator.clipboard.writeText(texto);
     boton.innerHTML = `${icono('check')}Copiado`;
   } catch (error) {
     boton.textContent = 'No se pudo copiar';
   }
-  setTimeout(() => { boton.innerHTML = original; }, 1600);
+  setTimeout(() => { boton.innerHTML = boton.dataset.original; }, 1600);
 }
 
 /* Link a Comet con el formulario de ticket ya cargado.
