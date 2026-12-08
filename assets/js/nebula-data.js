@@ -17,7 +17,7 @@ const NEBULA = {
 
   empresa: 'Big Tower',
   area: 'Contact Center',
-  version: '1.0.0',
+  version: '2.0.0',
   actualizado: '03/11/2026',
 
   /* ---------- Avisos de la home ----------
@@ -45,41 +45,41 @@ const NEBULA = {
   /* ---------- Promociones destacadas ---------- */
   promos: [
     { id: 'promo-fibra', tag: 'Internet', titulo: 'Fibra 600', texto: '50% de descuento los primeros 6 meses', vigencia: 'Hasta el 30/11', color: 'var(--ox-mission)' },
-    { id: 'promo-combo', tag: 'Combo', titulo: 'Combo Galaxia', texto: 'Fibra 400 + Móvil 30 GB + TV · instalación gratis', vigencia: 'Hasta el 15/12', color: 'var(--ox-nebula)' },
+    { id: 'promo-combo', tag: 'Combo', titulo: 'Combo Galaxia', texto: 'Fibra 400 + Móvil 30 GB + TV, instalación gratis', vigencia: 'Hasta el 15/12', color: 'var(--ox-nebula)' },
     { id: 'promo-movil', tag: 'Móvil', titulo: 'Portate a Big Tower', texto: 'Duplicás los GB durante 3 meses', vigencia: 'Permanente', color: 'var(--ox-comet)' }
   ],
 
   /* ---------- Planes y equipos ---------- */
   planes: [
     {
-      id: 'fibra', nombre: 'Internet Fibra', icon: '🌐',
+      id: 'fibra', nombre: 'Internet Fibra', icon: 'wifi',
       bajada: 'Todas las velocidades son simétricas en subida hasta 300 Mb.',
       items: [
-        { id: 'fibra-100', nombre: 'Fibra 100', precio: '$ 990 /mes', detalle: '100 Mb bajada · 50 Mb subida', features: ['Router Wi-Fi 5', 'Sin permanencia'] },
-        { id: 'fibra-400', nombre: 'Fibra 400', precio: '$ 1.390 /mes', detalle: '400 Mb bajada · 200 Mb subida', features: ['Router Wi-Fi 6', 'Antes Fibra 300'], destacado: true },
-        { id: 'fibra-600', nombre: 'Fibra 600', precio: '$ 1.690 /mes', detalle: '600 Mb bajada · 300 Mb subida', features: ['Router Wi-Fi 6', 'Promo 50% x 6 meses'] },
-        { id: 'fibra-1000', nombre: 'Fibra 1 Giga', precio: '$ 2.290 /mes', detalle: '1000 Mb bajada · 300 Mb subida', features: ['Router Wi-Fi 6E', 'Extensor Mesh incluido'] }
+        { id: 'fibra-100', nombre: 'Fibra 100', precio: '$ 990 /mes', detalle: '100 Mb bajada, 50 Mb subida', features: ['Router Wi-Fi 5', 'Sin permanencia'] },
+        { id: 'fibra-400', nombre: 'Fibra 400', precio: '$ 1.390 /mes', detalle: '400 Mb bajada, 200 Mb subida', features: ['Router Wi-Fi 6', 'Antes Fibra 300'], destacado: true },
+        { id: 'fibra-600', nombre: 'Fibra 600', precio: '$ 1.690 /mes', detalle: '600 Mb bajada, 300 Mb subida', features: ['Router Wi-Fi 6', 'Promo 50% x 6 meses'] },
+        { id: 'fibra-1000', nombre: 'Fibra 1 Giga', precio: '$ 2.290 /mes', detalle: '1000 Mb bajada, 300 Mb subida', features: ['Router Wi-Fi 6E', 'Extensor Mesh incluido'] }
       ]
     },
     {
-      id: 'movil', nombre: 'Móvil', icon: '📱',
+      id: 'movil', nombre: 'Móvil', icon: 'telefono',
       bajada: 'Llamadas y SMS ilimitados en todos los planes. Roaming se activa desde la app.',
       items: [
-        { id: 'movil-10', nombre: 'Móvil 10 GB', precio: '$ 490 /mes', detalle: '10 GB · redes sociales libres', features: ['eSIM disponible'] },
-        { id: 'movil-30', nombre: 'Móvil 30 GB', precio: '$ 790 /mes', detalle: '30 GB · redes sociales libres', features: ['eSIM disponible', 'GB acumulables'], destacado: true },
+        { id: 'movil-10', nombre: 'Móvil 10 GB', precio: '$ 490 /mes', detalle: '10 GB, redes sociales libres', features: ['eSIM disponible'] },
+        { id: 'movil-30', nombre: 'Móvil 30 GB', precio: '$ 790 /mes', detalle: '30 GB, redes sociales libres', features: ['eSIM disponible', 'GB acumulables'], destacado: true },
         { id: 'movil-ilim', nombre: 'Móvil Ilimitado', precio: '$ 1.190 /mes', detalle: 'Datos ilimitados (velocidad reducida después de 100 GB)', features: ['Roaming 1 GB/mes en la región'] }
       ]
     },
     {
-      id: 'tv', nombre: 'TV', icon: '📺',
+      id: 'tv', nombre: 'TV', icon: 'tv',
       bajada: 'La TV funciona sobre la fibra de Big Tower o en la app con cualquier conexión.',
       items: [
-        { id: 'tv-app', nombre: 'TV App', precio: '$ 390 /mes', detalle: '80 canales en la app · 2 pantallas', features: ['Sin decodificador'] },
-        { id: 'tv-full', nombre: 'TV Full', precio: '$ 690 /mes', detalle: '140 canales · 4 pantallas · grabación en la nube', features: ['Decodificador 4K'] }
+        { id: 'tv-app', nombre: 'TV App', precio: '$ 390 /mes', detalle: '80 canales en la app, 2 pantallas', features: ['Sin decodificador'] },
+        { id: 'tv-full', nombre: 'TV Full', precio: '$ 690 /mes', detalle: '140 canales, 4 pantallas y grabación en la nube', features: ['Decodificador 4K'] }
       ]
     },
     {
-      id: 'combos', nombre: 'Combos', icon: '🪐',
+      id: 'combos', nombre: 'Combos', icon: 'capas',
       bajada: 'Los combos tienen un 15% de descuento sobre la suma de los planes sueltos.',
       items: [
         { id: 'combo-orbita', nombre: 'Combo Órbita', precio: '$ 1.690 /mes', detalle: 'Fibra 400 + Móvil 10 GB', features: ['Instalación gratis'] },
@@ -87,12 +87,12 @@ const NEBULA = {
       ]
     },
     {
-      id: 'equipos', nombre: 'Equipos', icon: '📡',
+      id: 'equipos', nombre: 'Equipos', icon: 'router',
       bajada: 'Los equipos son en comodato: se devuelven al dar de baja el servicio.',
       items: [
-        { id: 'eq-router6', nombre: 'Router BT-600', precio: 'Incluido', detalle: 'Wi-Fi 6 · doble banda · 4 puertos', features: ['Reinicio: botón trasero 10 s'] },
+        { id: 'eq-router6', nombre: 'Router BT-600', precio: 'Incluido', detalle: 'Wi-Fi 6, doble banda, 4 puertos', features: ['Reinicio: botón trasero 10 s'] },
         { id: 'eq-mesh', nombre: 'Extensor Mesh BT-M2', precio: '$ 190 /mes', detalle: 'Amplía la cobertura hasta 120 m²', features: ['Se empareja solo con el router'] },
-        { id: 'eq-deco', nombre: 'Decodificador 4K', precio: 'Incluido en TV Full', detalle: 'HDMI · control por voz', features: ['Actualiza de noche'] }
+        { id: 'eq-deco', nombre: 'Decodificador 4K', precio: 'Incluido en TV Full', detalle: 'HDMI, control por voz', features: ['Actualiza de noche'] }
       ]
     }
   ],
@@ -172,28 +172,28 @@ const NEBULA = {
 
   /* ---------- Procedimientos ("¿Necesitás resolver?") ---------- */
   procedimientos: [
-    { id: 'proc-sinservicio', icon: '📶', titulo: 'Cliente sin internet', resumen: 'Diagnóstico básico antes de abrir un ticket técnico.',
+    { id: 'proc-sinservicio', icon: 'wifi', titulo: 'Cliente sin internet', resumen: 'Diagnóstico básico antes de abrir un ticket técnico.',
       pasos: ['Verificar si la dirección está en un incidente activo.', 'Consultar las luces del router (PON y LOS).', 'Hacer el reinicio guiado con el cliente.', 'Si la luz LOS está en rojo, es un problema de línea: abrir ticket técnico.'],
       tipificacion: 'Técnico › Sin servicio', escalar: 'Ticket en Comet, categoría Técnico, prioridad Alta.', guion: 'g-sinservicio' },
-    { id: 'proc-lento', icon: '🐢', titulo: 'Wi-Fi lento', resumen: 'Hay conexión pero la velocidad es baja.',
+    { id: 'proc-lento', icon: 'reloj', titulo: 'Wi-Fi lento', resumen: 'Hay conexión pero la velocidad es baja.',
       pasos: ['Pedir un test de velocidad conectado por cable.', 'Si por cable está bien, el problema es de cobertura Wi-Fi: ofrecer el Extensor Mesh.', 'Si por cable también es lento, abrir ticket técnico.'],
       tipificacion: 'Técnico › Wi-Fi lento', escalar: 'Ticket en Comet solo si el test por cable da menos del 50% del plan.' },
-    { id: 'proc-cambio', icon: '🔄', titulo: 'Cambio de plan', resumen: 'Subir o bajar de plan sin cambiar de servicio.',
+    { id: 'proc-cambio', icon: 'recargar', titulo: 'Cambio de plan', resumen: 'Subir o bajar de plan sin cambiar de servicio.',
       pasos: ['Confirmar identidad del titular.', 'Mostrar los planes disponibles y la diferencia de precio.', 'Registrar el cambio en el CRM: se aplica el próximo ciclo de facturación.'],
       tipificacion: 'Comercial › Cambio de plan', escalar: 'No requiere escalamiento.' },
-    { id: 'proc-baja', icon: '🚪', titulo: 'Baja del servicio', resumen: 'Siempre pasar primero por retención.',
+    { id: 'proc-baja', icon: 'baja', titulo: 'Baja del servicio', resumen: 'Siempre pasar primero por retención.',
       pasos: ['Indagar el motivo de la baja.', 'Ofrecer una sola propuesta de retención.', 'Si confirma, registrar la baja e informar la devolución de equipos.'],
       tipificacion: 'Retención › Baja solicitada', escalar: 'Si el motivo es un reclamo técnico sin resolver, escalar a Calidad.', guion: 'g-baja' },
-    { id: 'proc-factura', icon: '🧾', titulo: 'Reclamo de factura', resumen: 'Cargos que el cliente no reconoce.',
+    { id: 'proc-factura', icon: 'documento', titulo: 'Reclamo de factura', resumen: 'Cargos que el cliente no reconoce.',
       pasos: ['Revisar el detalle de la factura en el CRM.', 'Explicar cada cargo.', 'Si hay un error, abrir ticket a Facturación con el detalle del cargo.'],
       tipificacion: 'Facturación › Reclamo', escalar: 'Ticket en Comet, categoría Facturación.', guion: 'g-factura' },
-    { id: 'proc-mudanza', icon: '📦', titulo: 'Mudanza', resumen: 'Trasladar el servicio a otra dirección.',
+    { id: 'proc-mudanza', icon: 'paquete', titulo: 'Mudanza', resumen: 'Trasladar el servicio a otra dirección.',
       pasos: ['Verificar cobertura en la dirección nueva.', 'Si hay cobertura, agendar visita de instalación.', 'Si no hay cobertura, ofrecer Móvil o TV App y registrar la baja de fibra sin costo.'],
       tipificacion: 'Técnico › Mudanza', escalar: 'No requiere escalamiento.' },
-    { id: 'proc-portabilidad', icon: '🔁', titulo: 'Portabilidad numérica', resumen: 'Traer un número móvil de otra compañía.',
+    { id: 'proc-portabilidad', icon: 'telefono', titulo: 'Portabilidad numérica', resumen: 'Traer un número móvil de otra compañía.',
       pasos: ['Pedir el número a portar y la cédula del titular.', 'Generar la solicitud en el CRM.', 'Informar que el proceso tarda 48 h hábiles y que el chip nuevo funciona al terminar.'],
       tipificacion: 'Comercial › Portabilidad', escalar: 'Si pasan más de 48 h hábiles, ticket a Móvil.' },
-    { id: 'proc-tipificar', icon: '🌳', titulo: 'No sé cómo tipificar', resumen: 'Regla rápida para elegir la tipificación.',
+    { id: 'proc-tipificar', icon: 'filtro', titulo: 'No sé cómo tipificar', resumen: 'Regla rápida para elegir la tipificación.',
       pasos: ['¿El servicio no anda? → Técnico.', '¿Es sobre plata o cargos? → Facturación.', '¿Quiere contratar o cambiar algo? → Comercial.', '¿Se quiere ir? → Retención.', 'Si sigue la duda, consultar al supervisor de turno.'],
       tipificacion: 'Según el caso', escalar: 'Consultar al supervisor de turno.' }
   ],
@@ -206,10 +206,10 @@ const NEBULA = {
       { nombre: 'Extendida', horario: '17:00 a 20:00', zonas: 'Zona Centro y Zona Este (solo reparaciones)' }
     ],
     tipos: [
-      { icon: '🔌', nombre: 'Instalación', plazo: '48 a 72 h', detalle: 'Servicio nuevo o mudanza. Dura unas 2 horas.' },
-      { icon: '🛠️', nombre: 'Reparación', plazo: 'Hasta 24 h', detalle: 'Problema de línea o de equipo confirmado por diagnóstico.' },
-      { icon: '📡', nombre: 'Cambio de equipo', plazo: '24 a 48 h', detalle: 'Router o decodificador con falla. El técnico lleva el reemplazo.' },
-      { icon: '📦', nombre: 'Retiro de equipos', plazo: 'Hasta 5 días', detalle: 'Solo si el cliente no puede ir a un local.' }
+      { icon: 'enchufe', nombre: 'Instalación', plazo: '48 a 72 h', detalle: 'Servicio nuevo o mudanza. Dura unas 2 horas.' },
+      { icon: 'herramienta', nombre: 'Reparación', plazo: 'Hasta 24 h', detalle: 'Problema de línea o de equipo confirmado por diagnóstico.' },
+      { icon: 'router', nombre: 'Cambio de equipo', plazo: '24 a 48 h', detalle: 'Router o decodificador con falla. El técnico lleva el reemplazo.' },
+      { icon: 'paquete', nombre: 'Retiro de equipos', plazo: 'Hasta 5 días', detalle: 'Solo si el cliente no puede ir a un local.' }
     ],
     noLlego: 'Si el técnico no llegó en la franja agendada: pedir disculpas, reagendar con prioridad y abrir ticket en Comet a Operaciones de campo para que quede registrado.'
   },
@@ -240,7 +240,7 @@ const NEBULA = {
 
   /* ---------- Locales ---------- */
   locales: [
-    { id: 'loc-centro', nombre: 'Big Tower Centro', direccion: 'Av. Órbita 1450', zona: 'Zona Centro', horario: 'Lun a vie 09:00–19:00 · Sáb 09:00–13:00',
+    { id: 'loc-centro', nombre: 'Big Tower Centro', direccion: 'Av. Órbita 1450', zona: 'Zona Centro', horario: 'Lun a vie 09:00–19:00, sáb 09:00–13:00',
       servicios: ['Ventas', 'Pagos', 'Devolución de equipos', 'Cambio de chip'] },
     { id: 'loc-norte', nombre: 'Big Tower Norte', direccion: 'Calle Cometa 820', zona: 'Zona Norte', horario: 'Lun a vie 10:00–18:00',
       servicios: ['Ventas', 'Pagos', 'Devolución de equipos'] },
@@ -250,10 +250,10 @@ const NEBULA = {
       servicios: ['Pagos', 'Devolución de equipos'] }
   ],
   canales: [
-    { icon: '📞', nombre: 'Central de atención', valor: '0800 555 0100', detalle: 'Todos los días de 08:00 a 22:00' },
-    { icon: '💬', nombre: 'WhatsApp', valor: '+598 555 0101', detalle: 'Todos los días de 08:00 a 22:00' },
-    { icon: '🛠️', nombre: 'Soporte técnico 24 h', valor: '0800 555 0199', detalle: 'Solo fallas de servicio' },
-    { icon: '🌐', nombre: 'Autogestión', valor: 'bigtower.example/mi-cuenta', detalle: 'Facturas, pagos y cambio de plan' }
+    { icon: 'telefono', nombre: 'Central de atención', valor: '0800 555 0100', detalle: 'Todos los días de 08:00 a 22:00' },
+    { icon: 'canales', nombre: 'WhatsApp', valor: '+598 555 0101', detalle: 'Todos los días de 08:00 a 22:00' },
+    { icon: 'herramienta', nombre: 'Soporte técnico 24 h', valor: '0800 555 0199', detalle: 'Solo fallas de servicio' },
+    { icon: 'usuario', nombre: 'Autogestión', valor: 'bigtower.example/mi-cuenta', detalle: 'Facturas, pagos y cambio de plan' }
   ],
 
   /* ---------- Directorio interno ----------
@@ -277,9 +277,9 @@ const NEBULA = {
   masConsultado: ['proc-sinservicio', 'g-incidente', 'combo-galaxia', 'proc-baja', 'proc-tipificar'],
 
   herramientas: [
-    { icon: '🗄️', label: 'CRM', href: '#', detalle: 'Ficha del cliente' },
-    { icon: '☄️', label: 'Comet', href: '../orbitcx-comet/index.html', detalle: 'Tickets de soporte' },
-    { icon: '🛰️', label: 'Mission Control', href: '../orbitcx-mission-control/index.html', detalle: 'Operación en vivo' },
-    { icon: '⭐', label: 'Constellation', href: '../orbitcx-constellation/index.html', detalle: 'Mi puntaje' }
+    { icon: 'contacto', label: 'CRM', href: '#', detalle: 'Ficha del cliente' },
+    { icon: 'ticket', label: 'Comet', href: '../orbitcx-comet/index.html', detalle: 'Tickets de soporte' },
+    { icon: 'panel', label: 'Mission Control', href: '../orbitcx-mission-control/index.html', detalle: 'Operación en vivo' },
+    { icon: 'estrella', label: 'Constellation', href: '../orbitcx-constellation/index.html', detalle: 'Mi puntaje' }
   ]
 };

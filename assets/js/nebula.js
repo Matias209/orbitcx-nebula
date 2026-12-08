@@ -1,6 +1,9 @@
 /* =========================================================
    NEBULA — Lógica de las páginas
    ---------------------------------------------------------
+   Las piezas de pantalla (tarjetas, tablas, íconos, menú)
+   vienen de orbitcx-ui/v2. Ver orbitcx-ui/patrones.html.
+
    Cómo funciona, en pocas palabras:
 
    1. Cada página HTML tiene un atributo en el <body>,
@@ -27,6 +30,7 @@
 /* Escapa el texto para que no se interprete como HTML.
    Siempre que mostramos un dato, pasa por acá. */
 const esc = OrbitCX.esc;
+const icono = OrbitCX.icono;
 
 /* Pasa un texto a minúsculas y sin tildes, para buscar
    "guion" y encontrar también "Guión". */
@@ -53,13 +57,14 @@ function fechaCorta(fechaISO) {
 
 /* Copia un texto al portapapeles y avisa en el botón. */
 async function copiar(texto, boton) {
+  const original = boton.innerHTML;
   try {
     await navigator.clipboard.writeText(texto);
-    boton.textContent = '✓ Copiado';
+    boton.innerHTML = `${icono('check')}Copiado`;
   } catch (error) {
     boton.textContent = 'No se pudo copiar';
   }
-  setTimeout(() => { boton.textContent = 'Copiar'; }, 1600);
+  setTimeout(() => { boton.innerHTML = original; }, 1600);
 }
 
 /* Link a Comet con el formulario de ticket ya cargado.
@@ -107,16 +112,16 @@ function incidentesActivos() {
    ========================================================= */
 
 const PAGINAS = [
-  { id: 'inicio',         archivo: 'index.html',          icon: '🏠', titulo: 'Inicio' },
-  { id: 'planes',         archivo: 'planes.html',         icon: '🌐', titulo: 'Planes y equipos' },
-  { id: 'guiones',        archivo: 'guiones.html',        icon: '💬', titulo: 'Guiones' },
-  { id: 'procedimientos', archivo: 'procedimientos.html', icon: '🧭', titulo: 'Procedimientos' },
-  { id: 'visitas',        archivo: 'visitas.html',        icon: '🛠️', titulo: 'Visitas técnicas' },
-  { id: 'incidentes',     archivo: 'incidentes.html',     icon: '🚨', titulo: 'Incidentes activos' },
-  { id: 'escalamientos',  archivo: 'escalamientos.html',  icon: '⬆️', titulo: 'Escalamientos' },
-  { id: 'locales',        archivo: 'locales.html',        icon: '📍', titulo: 'Locales y canales' },
-  { id: 'directorio',     archivo: 'directorio.html',     icon: '📇', titulo: 'Directorio interno' },
-  { id: 'novedades',      archivo: 'novedades.html',      icon: '🔔', titulo: 'Novedades' }
+  { id: 'inicio',         archivo: 'index.html',          icon: 'inicio',      titulo: 'Inicio' },
+  { id: 'planes',         archivo: 'planes.html',         icon: 'wifi',        titulo: 'Planes y equipos' },
+  { id: 'guiones',        archivo: 'guiones.html',        icon: 'guion',       titulo: 'Guiones' },
+  { id: 'procedimientos', archivo: 'procedimientos.html', icon: 'pasos',       titulo: 'Procedimientos' },
+  { id: 'visitas',        archivo: 'visitas.html',        icon: 'herramienta', titulo: 'Visitas técnicas' },
+  { id: 'incidentes',     archivo: 'incidentes.html',     icon: 'alerta',      titulo: 'Incidentes activos' },
+  { id: 'escalamientos',  archivo: 'escalamientos.html',  icon: 'escalar',     titulo: 'Escalamientos' },
+  { id: 'locales',        archivo: 'locales.html',        icon: 'ubicacion',   titulo: 'Locales y canales' },
+  { id: 'directorio',     archivo: 'directorio.html',     icon: 'contacto',    titulo: 'Directorio interno' },
+  { id: 'novedades',      archivo: 'novedades.html',      icon: 'campana',     titulo: 'Novedades' }
 ];
 
 function armarMenu() {
@@ -125,7 +130,7 @@ function armarMenu() {
   OrbitCX.shell({
     module: 'nebula',
     title: 'Nebula',
-    org: `${NEBULA.empresa} · ${NEBULA.area}`,
+    org: `${NEBULA.empresa}, ${NEBULA.area}`,
     nav: PAGINAS.map(pagina => ({
       icon: pagina.icon,
       label: pagina.titulo,
@@ -142,16 +147,17 @@ function armarMenu() {
 
 function armarEncabezado(titulo, bajada) {
   document.getElementById('encabezado').innerHTML = `
+    <button class="ox-btn ox-btn-secondary ox-menu-btn" type="button" data-ox-menu>${icono('menu')}Menú</button>
     <div class="ox-page-head">
       <div>
-        <button class="ox-btn ox-btn-secondary ox-menu-btn" type="button" data-ox-menu>☰ Menú</button>
-        <div class="ox-eyebrow">Nebula · Base de conocimiento</div>
         <h1>${esc(titulo)}</h1>
         <p>${esc(bajada)}</p>
       </div>
       <div class="nb-buscador">
-        <input class="ox-input" id="buscador" type="search" autocomplete="off"
-               placeholder="Buscar plan, guion, procedimiento, persona...">
+        <label class="ox-search">${icono('buscar')}
+          <input id="buscador" type="search" autocomplete="off" aria-label="Buscar en Nebula"
+                 placeholder="Buscar plan, guion, procedimiento, persona">
+        </label>
         <div class="nb-resultados" id="resultados" hidden></div>
       </div>
     </div>`;
@@ -170,7 +176,7 @@ function armarIndiceBusqueda() {
 
   NEBULA.planes.forEach(categoria => {
     categoria.items.forEach(plan => {
-      agregar('Plan', plan.nombre, `${categoria.nombre} · ${plan.detalle}`, `planes.html#${plan.id}`);
+      agregar('Plan', plan.nombre, `${categoria.nombre}: ${plan.detalle}`, `planes.html#${plan.id}`);
     });
   });
   NEBULA.guiones.forEach(guion => {
@@ -190,7 +196,7 @@ function armarIndiceBusqueda() {
     agregar('Local', local.nombre, `${local.direccion} ${local.zona}`, `locales.html#${local.id}`);
   });
   NEBULA.directorio.forEach(persona => {
-    agregar('Directorio', persona.nombre, `${persona.area} · ${persona.rol} · interno ${persona.interno}`, `directorio.html#${persona.id}`);
+    agregar('Directorio', persona.nombre, `${persona.area}, ${persona.rol}, interno ${persona.interno}`, `directorio.html#${persona.id}`);
   });
 
   return indice;
@@ -220,7 +226,7 @@ function activarBuscador() {
             <span class="ox-chip">${esc(item.tipo)}</span>
             <span><b>${esc(item.titulo)}</b><small>${esc(item.detalle.slice(0, 80))}</small></span>
           </a>`).join('')
-      : '<div class="ox-empty">Sin resultados. Probá con otra palabra.</div>';
+      : '<div class="ox-empty">No hay resultados. Pruebe con otra palabra o con menos letras.</div>';
     caja.hidden = false;
   });
 
@@ -248,35 +254,33 @@ function paginaInicio() {
     .map(id => indice.find(item => item.link.endsWith(`#${id}`)))
     .filter(Boolean);
 
-  function listaAvisos(lista) {
+  function listaAvisos(lista, color) {
     if (!lista.length) return '<div class="ox-empty">No hay avisos.</div>';
-    return lista.map(aviso => `
-      <a class="nb-aviso" href="${esc(aviso.link || 'novedades.html')}">
-        <span class="ox-mono">${fechaCorta(aviso.fecha)}</span>
+    return `<div class="ox-list">${lista.map(aviso => `
+      <a class="ox-item nb-aviso" style="--c: ${color}" href="${esc(aviso.link || 'novedades.html')}">
         <span><b>${esc(aviso.titulo)}</b><small>${esc(aviso.texto)}</small></span>
-      </a>`).join('');
+        <span class="nb-fecha">${fechaCorta(aviso.fecha)}</span>
+      </a>`).join('')}</div>`;
   }
 
   return `
-    <div class="nb-saludo">${saludoSegunHora()}, equipo 👋 <span>¿Qué necesitás encontrar hoy?</span></div>
-
-    <div class="ox-grid" style="--min:300px">
-      <section class="ox-card nb-card-importante">
-        <div class="ox-card-head"><h3>⚠️ Importante hoy</h3><a href="novedades.html">Ver todo</a></div>
-        ${listaAvisos(importantes)}
+    <div class="ox-grid" style="--min: 300px">
+      <section class="ox-card">
+        <div class="ox-card-head"><h3><span class="nb-titulo-icono" style="--c: var(--ox-danger)">${icono('alerta')}</span>Importante hoy</h3><a href="novedades.html">Ver todo</a></div>
+        ${listaAvisos(importantes, 'var(--ox-danger)')}
       </section>
       <section class="ox-card">
-        <div class="ox-card-head"><h3>🔁 Cambios recientes</h3><a href="novedades.html">Ver todo</a></div>
-        ${listaAvisos(cambios)}
+        <div class="ox-card-head"><h3><span class="nb-titulo-icono">${icono('recargar')}</span>Cambios recientes</h3><a href="novedades.html">Ver todo</a></div>
+        ${listaAvisos(cambios, 'var(--ox-accent)')}
       </section>
     </div>
 
     <section>
-      <div class="ox-card-head"><h3>Promociones destacadas</h3><a href="planes.html">Ver planes</a></div>
-      <div class="ox-grid" style="--min:220px">
+      <div class="ox-card-head"><h3>Promociones vigentes</h3><a href="planes.html">Ver planes</a></div>
+      <div class="ox-grid" style="--min: 220px">
         ${NEBULA.promos.map(promo => `
-          <article class="nb-promo" style="--c:${promo.color}">
-            <span class="ox-chip">${esc(promo.tag)}</span>
+          <article class="ox-card nb-promo" style="--c: ${promo.color}">
+            <small>${esc(promo.tag)}</small>
             <h3>${esc(promo.titulo)}</h3>
             <p>${esc(promo.texto)}</p>
             <small>${esc(promo.vigencia)}</small>
@@ -284,25 +288,25 @@ function paginaInicio() {
       </div>
     </section>
 
-    <div class="ox-grid" style="--min:280px">
-      <section class="ox-card">
-        <div class="ox-card-head"><h3>¿Necesitás resolver?</h3><a href="procedimientos.html">Ver todos</a></div>
+    <div class="ox-grid" style="--min: 280px">
+      <section class="ox-card is-solid">
+        <div class="ox-card-head"><h3>Casos frecuentes</h3><a href="procedimientos.html">Ver todos</a></div>
         <div class="nb-resolver">
           ${NEBULA.procedimientos.slice(0, 6).map(proc => `
-            <a href="procedimientos.html#${esc(proc.id)}"><span>${proc.icon}</span>${esc(proc.titulo)}</a>`).join('')}
+            <a href="procedimientos.html#${esc(proc.id)}">${icono(proc.icon)}${esc(proc.titulo)}</a>`).join('')}
         </div>
       </section>
-      <section class="ox-card">
+      <section class="ox-card is-solid">
         <div class="ox-card-head"><h3>Más consultado esta semana</h3></div>
         <ol class="nb-ranking">
-          ${masConsultado.map(item => `<li><a href="${esc(item.link)}">${esc(item.titulo)}</a><span class="ox-chip">${esc(item.tipo)}</span></li>`).join('')}
+          ${masConsultado.map(item => `<li><a href="${esc(item.link)}">${esc(item.titulo)}</a><small>${esc(item.tipo)}</small></li>`).join('')}
         </ol>
       </section>
-      <section class="ox-card">
+      <section class="ox-card is-solid">
         <div class="ox-card-head"><h3>Herramientas de trabajo</h3></div>
         <div class="nb-herramientas">
           ${NEBULA.herramientas.map(h => `
-            <a href="${esc(h.href)}"><span>${h.icon}</span><b>${esc(h.label)}</b><small>${esc(h.detalle)}</small></a>`).join('')}
+            <a href="${esc(h.href)}">${icono(h.icon)}<b>${esc(h.label)}</b><small>${esc(h.detalle)}</small></a>`).join('')}
         </div>
       </section>
     </div>`;
@@ -310,9 +314,9 @@ function paginaInicio() {
 
 function saludoSegunHora() {
   const hora = new Date().getHours();
-  if (hora < 12) return '¡Buen día';
-  if (hora < 20) return '¡Buenas tardes';
-  return '¡Buenas noches';
+  if (hora < 12) return 'Buen día';
+  if (hora < 20) return 'Buenas tardes';
+  return 'Buenas noches';
 }
 
 /* ---------- Planes y equipos ---------- */
@@ -320,7 +324,7 @@ function paginaPlanes() {
   return `
     <div class="ox-tabs" id="pestanias">
       ${NEBULA.planes.map((cat, i) => `
-        <button class="ox-tab ${i === 0 ? 'is-active' : ''}" type="button" data-categoria="${esc(cat.id)}">${cat.icon} ${esc(cat.nombre)}</button>`).join('')}
+        <button class="ox-tab ${i === 0 ? 'is-active' : ''}" type="button" data-categoria="${esc(cat.id)}">${icono(cat.icon)}${esc(cat.nombre)}</button>`).join('')}
     </div>
     <div id="listaPlanes"></div>`;
 }
@@ -329,15 +333,14 @@ function mostrarCategoriaPlanes(idCategoria) {
   const categoria = NEBULA.planes.find(cat => cat.id === idCategoria);
 
   document.getElementById('listaPlanes').innerHTML = `
-    <p class="ox-muted">${esc(categoria.bajada)}</p>
-    <div class="ox-grid" style="--min:230px">
+    <p class="nb-bajada">${esc(categoria.bajada)}</p>
+    <div class="ox-grid" style="--min: 230px">
       ${categoria.items.map(plan => `
         <article class="ox-card nb-plan ${plan.destacado ? 'is-destacado' : ''}" id="${esc(plan.id)}">
-          ${plan.destacado ? '<span class="ox-badge is-accent">Más vendido</span>' : ''}
-          <h3>${esc(plan.nombre)}</h3>
+          <div class="nb-plan-cabeza"><h3>${esc(plan.nombre)}</h3>${plan.destacado ? '<span class="ox-badge is-accent">Más vendido</span>' : ''}</div>
           <div class="nb-precio">${esc(plan.precio)}</div>
           <p>${esc(plan.detalle)}</p>
-          <div class="ox-row">${plan.features.map(f => `<span class="ox-chip">${esc(f)}</span>`).join('')}</div>
+          <ul class="nb-features">${plan.features.map(f => `<li>${icono('check')}${esc(f)}</li>`).join('')}</ul>
         </article>`).join('')}
     </div>`;
 
@@ -361,22 +364,22 @@ function activarPlanes() {
 /* ---------- Guiones ---------- */
 function paginaGuiones() {
   return `
-    <div class="nb-regla">📌 ${esc(NEBULA.reglaGeneral)}</div>
+    <div class="ox-item nb-regla" style="--c: var(--ox-accent)">${icono('reglas')}<span>${esc(NEBULA.reglaGeneral)}</span></div>
     <div class="nb-guiones">
       ${NEBULA.guiones.map(guion => `
         <section class="ox-card" id="${esc(guion.id)}">
           <div class="ox-card-head"><h3>${esc(guion.titulo)}</h3><span class="ox-chip">${esc(guion.tab)}</span></div>
           ${guion.variantes.map(variante => `
             <div class="nb-variante">
-              <div class="ox-eyebrow">${esc(variante.nombre)}</div>
+              <h4 class="nb-variante-nombre">${esc(variante.nombre)}</h4>
               ${variante.bloques.map(bloque => `
                 <div class="nb-bloque">
                   ${bloque.etiqueta ? `<div class="nb-bloque-etiqueta">${esc(bloque.etiqueta)}</div>` : ''}
                   <div class="nb-bloque-texto">${formatoWhatsApp(bloque.texto)}</div>
-                  <button class="ox-btn ox-btn-secondary nb-copiar" type="button" data-texto="${esc(bloque.texto)}">Copiar</button>
+                  <button class="ox-btn ox-btn-ghost is-small nb-copiar" type="button" data-texto="${esc(bloque.texto)}">${icono('copiar')}Copiar</button>
                 </div>`).join('')}
             </div>`).join('')}
-          ${guion.nota ? `<div class="nb-nota">💡 <b>Tener en cuenta:</b> ${esc(guion.nota)}</div>` : ''}
+          ${guion.nota ? `<div class="ox-item nb-nota" style="--c: var(--ox-warn)"><span><b>Tener en cuenta:</b> ${esc(guion.nota)}</span></div>` : ''}
         </section>`).join('')}
     </div>`;
 }
@@ -393,14 +396,14 @@ function paginaProcedimientos() {
     <div class="nb-procedimientos">
       ${NEBULA.procedimientos.map(proc => `
         <details class="ox-card nb-proc" id="${esc(proc.id)}">
-          <summary><span class="nb-proc-icono">${proc.icon}</span>
+          <summary><span class="nb-proc-icono">${icono(proc.icon)}</span>
             <span><b>${esc(proc.titulo)}</b><small>${esc(proc.resumen)}</small></span></summary>
           <ol>${proc.pasos.map(paso => `<li>${esc(paso)}</li>`).join('')}</ol>
           <div class="nb-proc-pie">
             <div><small>Tipificación</small><b class="ox-mono">${esc(proc.tipificacion)}</b></div>
             <div><small>Cuándo escalar</small><b>${esc(proc.escalar)}</b></div>
           </div>
-          ${proc.guion ? `<a class="ox-btn ox-btn-ghost" href="guiones.html#${esc(proc.guion)}">Ver el guion →</a>` : ''}
+          ${proc.guion ? `<a class="ox-btn ox-btn-secondary is-small nb-proc-link" href="guiones.html#${esc(proc.guion)}">${icono('guion')}Ver el guion</a>` : ''}
         </details>`).join('')}
     </div>`;
 }
@@ -419,14 +422,15 @@ function paginaVisitas() {
 
   return `
     ${zonasConIncidente.length ? `
-      <div class="nb-alerta">🚨 No agendar visitas en: <b>${esc(zonasConIncidente.join(', '))}</b>
-        (incidente activo). <a href="incidentes.html">Ver incidentes</a></div>` : ''}
+      <div class="ox-item nb-alerta" style="--c: var(--ox-danger)">${icono('alerta')}
+        <span>No agendar visitas en <b>${esc(zonasConIncidente.join(', '))}</b>: hay un incidente activo.</span>
+        <a href="incidentes.html">Ver incidentes</a></div>` : ''}
 
     <section>
       <div class="ox-card-head"><h3>Franjas horarias</h3></div>
-      <div class="ox-grid" style="--min:200px">
+      <div class="ox-grid" style="--min: 200px">
         ${v.franjas.map(f => `
-          <div class="ox-kpi"><small>${esc(f.nombre)}</small><b class="ox-mono">${esc(f.horario)}</b><span class="ox-muted">${esc(f.zonas)}</span></div>`).join('')}
+          <div class="ox-kpi" style="--c: var(--ox-accent)"><small>${icono('reloj')}${esc(f.nombre)}</small><b class="nb-canal-valor">${esc(f.horario)}</b><span class="ox-muted">${esc(f.zonas)}</span></div>`).join('')}
       </div>
     </section>
 
@@ -436,16 +440,17 @@ function paginaVisitas() {
         <table class="ox-table">
           <thead><tr><th>Tipo</th><th>Plazo</th><th>Detalle</th></tr></thead>
           <tbody>
-            ${v.tipos.map(t => `<tr><td>${t.icon} <b>${esc(t.nombre)}</b></td><td class="ox-mono">${esc(t.plazo)}</td><td>${esc(t.detalle)}</td></tr>`).join('')}
+            ${v.tipos.map(t => `<tr><td><span class="nb-con-icono">${icono(t.icon)}<b>${esc(t.nombre)}</b></span></td><td>${esc(t.plazo)}</td><td>${esc(t.detalle)}</td></tr>`).join('')}
           </tbody>
         </table>
       </div>
     </section>
 
-    <div class="nb-nota">💡 <b>Si el técnico no llegó:</b> ${esc(v.noLlego)}
-      <a href="${linkTicketComet('Campo', 'Técnico no llegó a la visita')}">Abrir ticket en Comet →</a></div>
+    <div class="ox-item nb-nota" style="--c: var(--ox-warn)">
+      <span><b>Si el técnico no llegó:</b> ${esc(v.noLlego)}</span>
+      <a href="${linkTicketComet('Campo', 'Técnico no llegó a la visita')}">Abrir ticket en Comet</a></div>
 
-    <a class="ox-btn ox-btn-secondary" href="guiones.html#g-visita">💬 Guion para agendar una visita</a>`;
+    <a class="ox-btn ox-btn-secondary nb-boton-suelto" href="guiones.html#g-visita">${icono('guion')}Guion para agendar una visita</a>`;
 }
 
 /* ---------- Incidentes activos ---------- */
@@ -461,7 +466,7 @@ function paginaIncidentes() {
       ${NEBULA.incidentes.map(inc => {
         const estado = ESTADOS_INCIDENTE[inc.estado];
         return `
-          <article class="ox-card nb-incidente ${inc.estado === 'resuelto' ? 'is-resuelto' : ''}" id="${esc(inc.id)}">
+          <article class="ox-card nb-incidente ${inc.estado === 'resuelto' ? 'is-resuelto' : ''}" style="--c: var(${inc.estado === 'resuelto' ? '--ox-ok' : inc.estado === 'monitoreo' ? '--ox-warn' : '--ox-danger'})" id="${esc(inc.id)}">
             <div class="ox-card-head">
               <h3>${esc(inc.titulo)}</h3>
               <span class="ox-badge ${estado.clase}">${estado.texto}</span>
@@ -472,10 +477,10 @@ function paginaIncidentes() {
               <div><dt>Zona</dt><dd>${esc(inc.zona)}</dd></div>
               <div><dt>Barrios</dt><dd>${esc(inc.barrios)}</dd></div>
               <div><dt>Afectados</dt><dd>${esc(inc.afectados)}</dd></div>
-              <div><dt>Inicio</dt><dd class="ox-mono">${esc(inc.inicio)}</dd></div>
-              <div><dt>Solución estimada</dt><dd class="ox-mono">${esc(inc.eta)}</dd></div>
+              <div><dt>Inicio</dt><dd>${esc(inc.inicio)}</dd></div>
+              <div><dt>Solución estimada</dt><dd>${esc(inc.eta)}</dd></div>
             </dl>
-            ${inc.estado !== 'resuelto' ? '<a class="ox-btn ox-btn-ghost" href="guiones.html#g-incidente">💬 Guion para clientes afectados →</a>' : ''}
+            ${inc.estado !== 'resuelto' ? `<a class="ox-btn ox-btn-secondary is-small" href="guiones.html#g-incidente">${icono('guion')}Guion para clientes afectados</a>` : ''}
           </article>`;
       }).join('')}
     </div>`;
@@ -484,7 +489,7 @@ function paginaIncidentes() {
 /* ---------- Escalamientos ---------- */
 function paginaEscalamientos() {
   return `
-    <div class="nb-regla">📌 Antes de escalar, confirmá que hiciste el procedimiento del caso. Los escalamientos se registran como ticket en <b>Comet</b>.</div>
+    <div class="ox-item nb-regla" style="--c: var(--ox-accent)">${icono('reglas')}<span>Antes de escalar, confirmá que hiciste el procedimiento del caso. Los escalamientos se registran como ticket en <b>Comet</b>.</span></div>
     <div class="ox-table-wrap">
       <table class="ox-table nb-tabla-escalamientos">
         <thead><tr><th>Área</th><th>Cuándo escalar</th><th>Nivel</th><th>SLA</th><th>Responsable</th><th></th></tr></thead>
@@ -494,9 +499,9 @@ function paginaEscalamientos() {
               <td><b>${esc(e.area)}</b></td>
               <td>${esc(e.cuando)}</td>
               <td><span class="ox-badge ${e.nivel === 'N3' ? 'is-danger' : 'is-warn'}">${esc(e.nivel)}</span></td>
-              <td class="ox-mono">${esc(e.sla)}</td>
+              <td>${esc(e.sla)}</td>
               <td>${esc(e.responsable)}</td>
-              <td><a class="ox-btn ox-btn-secondary" href="${linkTicketComet(e.categoria, e.area)}">Abrir ticket</a></td>
+              <td><a class="ox-btn ox-btn-secondary is-small" href="${linkTicketComet(e.categoria, e.area)}">${icono('ticket')}Abrir ticket</a></td>
             </tr>`).join('')}
         </tbody>
       </table>
@@ -508,20 +513,19 @@ function paginaLocales() {
   return `
     <section>
       <div class="ox-card-head"><h3>Canales de atención</h3></div>
-      <div class="ox-grid" style="--min:220px">
+      <div class="ox-grid" style="--min: 220px">
         ${NEBULA.canales.map(c => `
-          <div class="ox-card nb-canal"><span>${c.icon}</span><small>${esc(c.nombre)}</small><b class="ox-mono">${esc(c.valor)}</b><small>${esc(c.detalle)}</small></div>`).join('')}
+          <div class="ox-kpi" style="--c: var(--ox-accent)"><small>${icono(c.icon)}${esc(c.nombre)}</small><b class="nb-canal-valor">${esc(c.valor)}</b><span class="ox-muted">${esc(c.detalle)}</span></div>`).join('')}
       </div>
     </section>
     <section>
       <div class="ox-card-head"><h3>Locales</h3></div>
-      <div class="ox-grid" style="--min:260px">
+      <div class="ox-grid" style="--min: 260px">
         ${NEBULA.locales.map(l => `
-          <article class="ox-card" id="${esc(l.id)}">
-            <span class="ox-chip">${esc(l.zona)}</span>
-            <h3 style="margin:10px 0 4px">${esc(l.nombre)}</h3>
-            <p class="ox-muted" style="margin:0 0 4px">📍 ${esc(l.direccion)}</p>
-            <p class="ox-muted" style="margin:0 0 12px">🕘 ${esc(l.horario)}</p>
+          <article class="ox-card is-solid nb-local" id="${esc(l.id)}">
+            <div class="nb-plan-cabeza"><h3>${esc(l.nombre)}</h3><small class="ox-muted">${esc(l.zona)}</small></div>
+            <p class="nb-con-icono">${icono('ubicacion')}${esc(l.direccion)}</p>
+            <p class="nb-con-icono">${icono('reloj')}${esc(l.horario)}</p>
             <div class="ox-row">${l.servicios.map(s => `<span class="ox-chip">${esc(s)}</span>`).join('')}</div>
           </article>`).join('')}
       </div>
@@ -564,8 +568,8 @@ function mostrarDirectorio(area) {
         <td><b>${esc(p.nombre)}</b></td>
         <td>${esc(p.area)}</td>
         <td>${esc(p.rol)}</td>
-        <td class="ox-mono">${esc(p.interno)}</td>
-        <td class="ox-mono">${esc(p.dias)} ${trabajaHoy ? '' : '<span class="ox-chip">Hoy no</span>'}</td>
+        <td>${esc(p.interno)}</td>
+        <td>${esc(p.dias)} ${trabajaHoy ? '' : '<span class="ox-chip">Hoy no</span>'}</td>
         <td><span class="ox-badge ${uso.clase}">${uso.texto}</span></td>
       </tr>`;
   }).join('');
@@ -586,15 +590,15 @@ function activarDirectorio() {
 /* ---------- Novedades (con modo editor) ---------- */
 function paginaNovedades() {
   return `
-    <div class="ox-row" style="justify-content:space-between">
-      <p class="ox-muted" style="margin:0">Los avisos de tipo "Importante" aparecen arriba de todo en el Inicio.</p>
-      <div class="ox-row">
-        <button class="ox-btn ox-btn-ghost" type="button" id="restaurar" hidden>Restaurar ejemplos</button>
-        <button class="ox-btn ox-btn-secondary" type="button" id="modoEditor">✏️ Modo editor</button>
+    <div class="ox-toolbar">
+      <p class="nb-bajada">Los avisos de tipo "Importante" aparecen arriba de todo en el Inicio.</p>
+      <div class="ox-toolbar-end">
+        <button class="ox-btn ox-btn-ghost" type="button" id="restaurar" hidden>${icono('recargar')}Restaurar ejemplos</button>
+        <button class="ox-btn ox-btn-secondary" type="button" id="modoEditor">${icono('editar')}Modo editor</button>
       </div>
     </div>
 
-    <form class="ox-card nb-editor" id="formAviso" hidden>
+    <form class="ox-card is-solid nb-editor" id="formAviso" hidden>
       <div class="ox-card-head"><h3>Nuevo aviso</h3></div>
       <div class="nb-editor-campos">
         <div class="ox-field"><label for="avTitulo">Título</label><input id="avTitulo" required maxlength="80"></div>
@@ -619,13 +623,13 @@ function mostrarAvisos() {
       <div class="ox-card-head">
         <div class="ox-row">
           <span class="ox-badge ${aviso.tipo === 'importante' ? 'is-danger' : 'is-accent'}">${aviso.tipo === 'importante' ? 'Importante' : 'Cambio'}</span>
-          <span class="ox-mono ox-muted">${fechaCorta(aviso.fecha)}</span>
+          <span class="nb-fecha">${fechaCorta(aviso.fecha)}</span>
         </div>
-        ${editorActivo ? `<button class="ox-btn ox-btn-ghost" type="button" data-borrar="${esc(aviso.id)}">Borrar</button>` : ''}
+        ${editorActivo ? `<button class="ox-btn ox-btn-ghost is-small" type="button" data-borrar="${esc(aviso.id)}">${icono('borrar')}Borrar</button>` : ''}
       </div>
       <h3>${esc(aviso.titulo)}</h3>
       <p>${esc(aviso.texto)}</p>
-      ${aviso.link ? `<a href="${esc(aviso.link)}">Ver más →</a>` : ''}
+      ${aviso.link ? `<a href="${esc(aviso.link)}">Ver más</a>` : ''}
     </article>`).join('') || '<div class="ox-empty">No hay avisos.</div>';
 }
 
@@ -640,7 +644,7 @@ function activarNovedades() {
     editorActivo = !editorActivo;
     formulario.hidden = !editorActivo;
     botonRestaurar.hidden = !editorActivo;
-    botonEditor.textContent = editorActivo ? 'Salir del modo editor' : '✏️ Modo editor';
+    botonEditor.innerHTML = editorActivo ? `${icono('cerrar')}Salir del modo editor` : `${icono('editar')}Modo editor`;
     mostrarAvisos();
   });
 
@@ -679,7 +683,7 @@ function activarNovedades() {
    ========================================================= */
 
 const RENDER = {
-  inicio:         { bajada: 'Lo que tenés que saber hoy para atender a los clientes de Big Tower.', dibujar: paginaInicio },
+  inicio:         { bajada: 'Lo que hay que saber hoy para atender a los clientes de Big Tower.', dibujar: paginaInicio },
   planes:         { bajada: 'Precios y características de todos los servicios.', dibujar: paginaPlanes, activar: activarPlanes },
   guiones:        { bajada: 'Mensajes listos para copiar en WhatsApp o usar en llamada.', dibujar: paginaGuiones, activar: activarGuiones },
   procedimientos: { bajada: 'Paso a paso de los casos más comunes, con su tipificación.', dibujar: paginaProcedimientos, activar: activarProcedimientos },
@@ -696,14 +700,17 @@ function iniciar() {
   const pagina = PAGINAS.find(p => p.id === idPagina);
   const render = RENDER[idPagina];
 
+  // En el Inicio el título es un saludo; en el resto, el nombre de la página
+  const titulo = idPagina === 'inicio' ? `${saludoSegunHora()}, equipo` : pagina.titulo;
+
   // El encabezado va primero porque tiene el botón "Menú" que usa armarMenu
-  armarEncabezado(pagina.titulo, render.bajada);
+  armarEncabezado(titulo, render.bajada);
   armarMenu();
   document.getElementById('contenido').innerHTML = render.dibujar();
   if (render.activar) render.activar();
 
   document.getElementById('pie').textContent =
-    `Nebula v${NEBULA.version} · actualizado el ${NEBULA.actualizado} · ${NEBULA.empresa} es una empresa ficticia: todos los datos son de ejemplo.`;
+    `Nebula v${NEBULA.version}, actualizado el ${NEBULA.actualizado}. ${NEBULA.empresa} es una empresa ficticia: todos los datos son de ejemplo. Imagen de fondo generada con IA.`;
 
   resaltarAncla();
 }

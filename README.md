@@ -1,9 +1,9 @@
-# 🪐 Nebula — Base de conocimiento para Contact Center
+# Nebula: base de conocimiento para contact center
 
 > Parte de **OrbitCX**, una suite de herramientas para Customer Experience.
 > Nebula es el planeta del *conocimiento*: todo lo que un agente necesita saber para atender bien a un cliente, en un solo lugar.
 
-**[Ver demo en vivo →](https://matias209.github.io/orbitcx-nebula/)**
+**[Ver la demo en vivo](https://matias209.github.io/orbitcx-nebula/)**
 
 ---
 
@@ -37,7 +37,7 @@ Las secciones se conectan entre sí: un procedimiento lleva a su guion, un incid
 - **HTML, CSS y JavaScript**, sin frameworks ni dependencias
 - **GitHub Pages** para publicarlo
 - **localStorage** para guardar los avisos que se publican en modo editor
-- **[OrbitCX UI](https://github.com/matias209/orbitcx-ui)**, el sistema de diseño compartido de la suite
+- **[OrbitCX UI](https://github.com/matias209/orbitcx-ui)**, el sistema de diseño compartido de la suite (versión `v2`)
 
 ## Cómo está organizado el código
 
@@ -74,13 +74,15 @@ Y se abre `http://localhost:8000/orbitcx-nebula/`.
 
 ## La suite OrbitCX
 
-| Planeta | Qué hace |
-|---|---|
-| 🟣 **Nebula** | Base de conocimiento (este repo) |
-| 🟠 **Comet** | Helpdesk de tickets con prioridad y SLA |
-| 🔵 **Mission Control** | Panel de operación en tiempo real |
-| 🟡 **Constellation** | Puntaje y evaluación de agentes |
+| Módulo | Qué hace | Links |
+|---|---|---|
+| **Nebula** | Base de conocimiento (este repo) | [Demo](https://matias209.github.io/orbitcx-nebula/) · [Código](https://github.com/matias209/orbitcx-nebula) |
+| **Comet** | Helpdesk de tickets con prioridad y SLA | [Demo](https://matias209.github.io/orbitcx-comet/) · [Código](https://github.com/matias209/orbitcx-comet) |
+| **Mission Control** | Panel de supervisión del contact center | [Demo](https://matias209.github.io/orbitcx-mission-control/) · [Código](https://github.com/matias209/orbitcx-mission-control) |
+| **Constellation** | Puntaje y evaluación de agentes | [Demo](https://matias209.github.io/orbitcx-constellation/) · [Código](https://github.com/matias209/orbitcx-constellation) |
+
+La portada de la suite, con cómo se conectan los módulos, está en **[matias209.github.io/orbitcx-ui](https://matias209.github.io/orbitcx-ui/)**.
 
 ---
 
-Hecho por **Matías Samuel Díaz** · [Portfolio](https://matias209.github.io/portfolio/) · [LinkedIn](https://linkedin.com/in/matias-díaz-sánchez)
+Hecho por **Matías Samuel Díaz**. [Portfolio](https://matias209.github.io/portfolio/) | [LinkedIn](https://linkedin.com/in/matias-díaz-sánchez)
