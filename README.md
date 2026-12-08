@@ -5,6 +5,8 @@
 
 **[Ver la demo en vivo](https://matias209.github.io/orbitcx-nebula/)**
 
+![Captura de el inicio de Nebula](docs/captura.webp)
+
 ---
 
 ## El problema
